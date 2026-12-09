@@ -1,0 +1,199 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yanis Ketita · Portfolio</title>
+<meta name="description" content="Portfolio de Yanis Ketita, étudiant ingénieur en informatique à CESI Aix-en-Provence. Recherche de stage du 5 avril au 2 juillet 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a professional student page for recruiters: plain, factual
+   IDEA a personal page that reads like he wrote it: what he's doing now, what he built, how to reach him
+   PICTURE the "en ce moment" panel beside the name, then the projects as the real substance
+   COLOUR white ground, near-black text, one navy accent, light grey bands
+   TYPE Space Grotesk throughout
+   LAYOUT laptop: name and intro left, "en ce moment" right; sections as left title column + content. Phone: stacked */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f6f7f9;--card:#ffffff;--line:#e3e6ec;--ink:#111827;--mute:#5b6475;--blue:#1e3a8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+.band{padding-block:clamp(56px,8vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.name{font-weight:700;text-decoration:none}
+.menu{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;color:var(--mute);font-size:15px}
+.menu a:hover,.menu a.on{color:var(--ink)}
+.menu a.on{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:6px;text-decoration-thickness:2px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.avail{display:inline-flex;align-items:center;gap:8px;color:var(--mute);font-size:15px;margin-bottom:22px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.hero h1{font-size:clamp(44px,6.4vw,80px);margin-bottom:22px}
+.hero p{margin:0 0 14px;max-width:36em}
+.hero p.lead{font-size:clamp(19px,2vw,22px)}
+.hero p.m{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{border-color:var(--blue)}
+.now{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-top:8px}
+.now h2{font-size:16px;font-weight:600;color:var(--mute);margin-bottom:12px}
+.now ul{list-style:none;margin:0;padding:0}
+.now li{padding:12px 0;border-top:1px solid var(--line)}
+.now li:first-child{border-top:0;padding-top:0}
+.now b{display:block;font-weight:600}
+.now span{color:var(--mute);font-size:15px}
+.sec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px 56px}
+.sec>header h2{font-size:clamp(28px,3.4vw,38px);position:sticky;top:96px}
+.sec>header p{color:var(--mute);font-size:15px;margin:12px 0 0;position:sticky;top:150px}
+.alt{background:var(--bg2)}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}
+.skills h3{font-size:19px;margin-bottom:8px}
+.skills p{margin:0;color:var(--mute)}
+.skills p b{color:var(--ink);font-weight:500}
+.proj{border-top:1px solid var(--line);padding:30px 0}
+.proj:first-child{border-top:0;padding-top:0}
+.proj .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.proj h3{font-size:26px}
+.proj .when{color:var(--mute);font-size:15px;white-space:nowrap}
+.proj .ctx{color:var(--blue);font-size:15px;margin:4px 0 12px}
+.proj p{margin:0 0 10px;max-width:46em}
+.proj details{margin-top:6px}
+.proj summary{cursor:pointer;color:var(--mute);font-size:15px;width:max-content;max-width:100%}
+.proj summary:hover{color:var(--ink)}
+.proj details ul{margin:12px 0 0;padding-left:20px;color:var(--mute)}
+.proj details li{margin:6px 0}
+.tags{color:var(--mute);font-size:14px;margin-top:12px}
+.tags span:not(:last-child)::after{content:" · "}
+.pdf{display:inline-flex;align-items:center;margin-top:14px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;color:var(--blue)}
+.pdf:hover{border-color:var(--blue)}
+.next{color:var(--mute);border-top:1px solid var(--line);padding-top:24px;margin:0}
+.path{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.path li:first-child{border-top:0;padding-top:0}
+.path .d{color:var(--mute);white-space:nowrap}
+.path h3{font-size:20px}
+.path .o{margin:2px 0 6px}
+.path p{margin:0;color:var(--mute);font-size:16px}
+.contact p{margin:0 0 24px;max-width:36em}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ways a{display:block;border:1px solid var(--line);border-radius:10px;padding:18px;text-decoration:none;overflow-wrap:anywhere}
+.ways a:hover{border-color:var(--blue)}
+.ways small{display:block;color:var(--mute);font-size:14px}
+.ways b{font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap,.sec{grid-template-columns:minmax(0,1fr)}.sec>header h2,.sec>header p{position:static}.menu{display:none}}
+@media(max-width:600px){.skills,.ways{grid-template-columns:minmax(0,1fr)}.path li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head><body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="name" href="#accueil">Yanis Ketita</a>
+    <ul class="menu" id="menu"><li><a href="#competences">Compétences</a></li><li><a href="#projets">Projets</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="band hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <div class="avail"><i></i>Disponible pour un stage du 5 avril au 2 juillet 2027</div>
+      <h1>Yanis Ketita</h1>
+      <p class="lead">Étudiant ingénieur en informatique, 2e année, CESI École d'Ingénieurs (Aix-en-Provence).</p>
+      <p class="m">Recherche d'un stage de technicien supérieur de 8 à 12 semaines, du 5 avril au 2 juillet 2027, en région Aix-Marseille. Domaines visés : réseaux et cybersécurité en priorité, développement, data ou systèmes embarqués.</p>
+      <div class="btns">
+        <a class="btn main" href="CV_Yanis_KETITA.pdf">Télécharger le CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/yanis-ketita-24a385299">LinkedIn</a>
+        <a class="btn" href="#contact">Me contacter</a>
+      </div>
+    </div>
+    <aside class="now">
+      <h2>Actuellement</h2>
+      <ul>
+        <li><b>Prochain projet : réseau d'entreprise</b><span>En équipe, après le projet C++ « Jeu de la vie ».</span></li>
+        <li><b>Module Cisco CCNA 1</b><span>Adressage IP, NAT, commutation Ethernet.</span></li>
+        <li><b>Disponibilité</b><span>Stage du 5 avril au 2 juillet 2027 · Permis B</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="band alt" id="competences">
+  <div class="wrap sec">
+    <header><h2>Compétences</h2><p>Mises en pratique en projet.</p></header>
+    <div class="skills">
+      <div><h3>Réseaux</h3><p><b>Adressage IP, NAT, commutation Ethernet.</b> Module Cisco CCNA 1 en cours, projet réseau en équipe à venir.</p></div>
+      <div><h3>Sécurité</h3><p><b>Authentification par carte, niveaux d'accès, chiffrement RSA</b>. <b>Gestion des droits et triggers</b> en base de données.</p></div>
+      <div><h3>Programmation</h3><p><b>C</b> sur microcontrôleur, <b>C++</b> orienté objet, <b>Python</b>, <b>SQL</b>, <b>HTML / CSS</b>.</p></div>
+      <div><h3>Embarqué</h3><p><b>STM32 et Arduino</b> : capteurs en I2C, UART et SPI, carte SD, machine à états.</p></div>
+      <div><h3>Outils</h3><p><b>Git</b>, UML, SysML, SFML, MySQL Workbench, Looping, Tinkercad, STM32Cube.</p></div>
+      <div><h3>Langues</h3><p>Français, <b>anglais B2</b>, espagnol B1. Certifications <b>PIX</b> et <b>CAIRE</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projets">
+  <div class="wrap sec">
+    <header><h2>Projets</h2><p>Tous réalisés en équipe à CESI, chacun avec un cahier des charges et une soutenance.</p></header>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="band alt" id="parcours">
+  <div class="wrap sec">
+    <header><h2>Parcours</h2><p>École et expériences.</p></header>
+    <ol class="path">
+      <li><span class="d">2025 – 2030</span><div><h3>Cycle ingénieur informatique</h3><p class="o">CESI École d'Ingénieurs, Aix-en-Provence</p><p>Actuellement en 2e année du Cycle Préparatoire Intégré, mineure informatique : embarqué, réseaux, POO, web.</p></div></li>
+      <li><span class="d">Été 2026</span><div><h3>Employé polyvalent (CDD)</h3><p class="o">Auchan, Aix-en-Provence</p><p>Mise en rayon, accueil client, respect des règles d'hygiène et de sécurité.</p></div></li>
+      <li><span class="d">2025</span><div><h3>Baccalauréat général, mention Assez Bien</h3><p class="o">Lycée Saint-Éloi, Aix-en-Provence</p><p>Spécialités mathématiques et NSI.</p></div></li>
+      <li><span class="d">Stage</span><div><h3>Stage d'observation</h3><p class="o">Halles Madina</p><p>Mise en rayon, facing, contact client.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap sec">
+    <header><h2>Contact</h2></header>
+    <div>
+      <p>Pour toute proposition de stage ou question sur mes projets, je suis joignable par e-mail, téléphone ou LinkedIn.</p>
+      <div class="ways">
+        <a href="mailto:ketita205@gmail.com"><small>E-mail</small><b>ketita205@gmail.com</b></a>
+        <a href="tel:+33775789717"><small>Téléphone</small><b>07 75 78 97 17</b></a>
+        <a href="https://www.linkedin.com/in/yanis-ketita-24a385299"><small>LinkedIn</small><b>yanis-ketita-24a385299</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:22px"><div class="wrap"><span>Yanis Ketita · Aix-en-Provence</span><span>© 2026</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=[
+ {name:'Jeu de la vie',when:'Terminé · décembre 2026',ctx:'CPI A2 · programmation orientée objet · équipe de 3',pdf:'Soutenance_Jeu_de_la_vie.pdf',
+  text:'Implémentation de l\'automate cellulaire de Conway en C++17, en mode console et en fenêtre SFML, selon les principes de la programmation orientée objet : le moteur du jeu ne sait ni lire un fichier, ni afficher.',
+  list:['Architecture en trois couches (présentation, métier, données) et diagrammes UML de classes et de séquence','Trois hiérarchies abstraites et trois patrons de conception : État (vivant, mort, obstacle), Stratégie (règles), Prototype','Affichage polymorphe : une seule boucle pour le mode console (une itération par fichier) et le mode graphique SFML','Les quatre extensions : grille torique, cellules obstacles, motifs placés au clavier, calcul en parallèle','9 tests unitaires qui vérifient la grille après n itérations, travail en groupe sous Git'],tags:['C++17','POO','SFML','UML','Git']},
+ {name:'Worldwide Weather Watcher',when:'Terminé',ctx:'CPI A2 · systèmes embarqués · équipe de 4',pdf:'Soutenance_Station_meteo_WWW.pdf',
+  text:'Station météo embarquée pour les navires de l\'AIVM, sur STM32 Nucleo F401RE : simple à piloter par un membre d\'équipage, fiable, et prête pour de futurs capteurs.',
+  list:['Analyse du système en SysML : une exigence par module du programme','Programmation en C sur STM32 (Cortex-M4) avec Base Shield Grove : RTC, BME280, luminosité, GPS, LED RGB, deux boutons, carte SD','Mesures horodatées et géolocalisées enregistrées sur carte SD ; un capteur en panne ne bloque jamais la station','Quatre modes (standard, économique, maintenance, configuration) commandés par deux boutons et signalés par la LED'],tags:['C','STM32','SysML','I2C','UART','SPI']},
+ {name:'Strong Box 3000',when:'Terminé',ctx:'CESI · électronique et sécurité · projet d\'équipe',
+  text:'Coffre sécurisé identifiant automatiquement la carte d\'un agent par mesure de tension, puis appliquant une authentification adaptée à son niveau d\'accès.',
+  list:['Mesure de la tension par l\'Arduino pour identifier la carte','Circuit logique simplifié (portes AND et NOT), validé sur Tinkercad puis câblé','Modules d\'authentification combinés par niveau de sécurité, dont un chiffrement RSA','Logigramme complet, de l\'insertion de la carte jusqu\'à la validation'],tags:['Arduino','C++','Logique','Tinkercad','RSA']},
+ {name:'Traitement du signal',when:'Terminé',ctx:'CESI · transmission numérique · projet d\'équipe',
+  text:'Analyse et reconstruction d\'un message numérique transmis sous forme audio sur un canal fortement bruité.',
+  list:['Analyse du signal audio et dimensionnement d\'un filtre analogique','Passage au numérique : codage ASCII, Manchester et modulation FSK','Émetteur et récepteur en Python, avec filtrage numérique et ajout de bruit pour tester la robustesse'],tags:['Python','Filtrage','FSK','Manchester']},
+ {name:'Base de données qualité de l\'air',when:'Terminé',ctx:'CPI A1 · bases de données · équipe de 4 · rôle : architecte BDD',pdf:'Soutenance_BDD.pdf',
+  text:'Pour l\'entreprise fictive Clear Data, centralisation et exploitation à l\'échelle nationale des données de qualité de l\'air relevées par des agences régionales, à la suite du rapport du GIEC.',
+  list:['Mon rôle : architecte de la base, avec la modélisation MCD et MLD et le dictionnaire de données','Base normalisée en troisième forme normale, réalisée sous MySQL','Requêtes d\'exploitation : jointures, agrégats, fonctions de fenêtrage, requêtes préparées','Comptes et droits par profil, triggers qui protègent les relevés et rapports publiés','Outils : Looping, MySQL Workbench, MySQL en ligne de commande'],tags:['SQL','MySQL','MCD / MLD','Looping']}
+];
+document.getElementById('list').innerHTML=P.map(p=>`<article class="proj"><div class="top"><h3>${esc(p.name)}</h3><span class="when">${esc(p.when)}</span></div><div class="ctx">${esc(p.ctx)}</div><p>${esc(p.text)}</p><details><summary>Détails du projet</summary><ul>${p.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${p.pdf?`<a class="pdf" href="${p.pdf}">Voir la soutenance (PDF)</a>`:''}</article>`).join('')+
+ '<p class="next">Projets à venir : conception d\'un réseau d\'entreprise, puis développement d\'une application web.</p>';
+const links=[...document.querySelectorAll('#menu a')];
+const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+['competences','projets','parcours','contact'].forEach(id=>spy.observe(document.getElementById(id)));
+}
+</script>
+</body></html>
